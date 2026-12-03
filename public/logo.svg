@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" role="img" aria-labelledby="title desc">
+  <title id="title">S.V. Olyphia</title>
+  <desc id="desc">Groen-wit clubschild voor de Nieuwjaars Hister Bingo</desc>
+  <path d="M90 4 169 31v73c0 51-31 89-79 111C42 193 11 155 11 104V31z" fill="#fff" stroke="#0b6b3a" stroke-width="8"/>
+  <path d="M90 14v186c43-22 67-55 67-96V40z" fill="#159447"/>
+  <path d="M24 43h132v39H24z" fill="#083e27"/>
+  <text x="90" y="69" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="900" fill="#fff">S.V. OLYPHIA</text>
+  <circle cx="90" cy="132" r="37" fill="#fff" stroke="#083e27" stroke-width="5"/>
+  <path d="m90 105 15 11-6 18H81l-6-18zm-29 24 15-13m43 0 15 13m-15 22-20-17m-18 0-20 17m29 17v-34" fill="none" stroke="#083e27" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

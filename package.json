@@ -1,0 +1,22 @@
+{
+  "name": "bingo-olyphia",
+  "version": "2.0.0-test",
+  "private": true,
+  "description": "Mobiele testversie van Nieuwjaars Hister Bingo voor S.V. Olyphia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check game.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

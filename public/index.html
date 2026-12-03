@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#075231">
+  <title>Nieuwjaars Hister Bingo</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="connectionBanner" class="connection-banner" hidden>Verbinding wordt hersteld…</div>
+
+  <header class="site-header">
+    <img src="/logo.svg" alt="S.V. Olyphia" class="brand-logo">
+    <div>
+      <p class="eyebrow">S.V. Olyphia presenteert</p>
+      <h1>Nieuwjaars <span>Hister Bingo</span></h1>
+      <p class="tagline">Voor de eeuwige roem</p>
+    </div>
+  </header>
+
+  <nav class="role-nav" aria-label="Kies scherm">
+    <a href="/" data-view-link="player">Deelnemer</a>
+    <a href="/?view=host" data-view-link="host">Quizmaster</a>
+    <a href="/?view=screen" data-view-link="screen">Presentatie</a>
+  </nav>
+
+  <main>
+    <section id="playerView" class="view player-view" hidden>
+      <div id="joinPanel" class="panel join-panel">
+        <div class="panel-icon">♫</div>
+        <p class="kicker">Welkom bij de muziekavond</p>
+        <h2>Speel mee</h2>
+        <label for="playerName">Jouw naam of teamnaam</label>
+        <input id="playerName" maxlength="32" autocomplete="nickname" placeholder="Bijvoorbeeld: Arjan">
+        <button id="joinButton" class="primary-button full">Ontvang mijn bingokaart</button>
+        <p id="joinMessage" class="message" aria-live="polite"></p>
+      </div>
+
+      <div id="participantApp" hidden>
+        <section id="answerScreen" class="answer-screen" hidden>
+          <div class="answer-topline">
+            <span id="answerColorPill" class="color-pill">Categorie</span>
+            <span>Ronde <strong id="answerRoundNumber">1</strong></span>
+          </div>
+          <div class="timer-ring" id="answerTimerRing"><span id="answerTimer">30</span><small>seconden</small></div>
+          <h2 id="answerQuestion">Geef je antwoord</h2>
+          <div id="answerControls" class="answer-controls"></div>
+          <button id="submitAnswer" class="primary-button full">Verstuur antwoord</button>
+          <div id="answerReceived" class="received-card" hidden>
+            <div class="checkmark">✓</div>
+            <h3>Antwoord ontvangen!</h3>
+            <p>Wacht op de uitslag.</p>
+          </div>
+          <p id="answerMessage" class="message" aria-live="polite"></p>
+        </section>
+
+        <section id="cardScreen" class="card-screen">
+          <div class="player-strip">
+            <div><span>Speler</span><strong id="playerDisplayName">—</strong></div>
+            <div class="phase-badge" id="playerPhaseBadge">Wachten</div>
+          </div>
+          <div id="resultNotice" class="result-notice" hidden></div>
+          <div id="markNotice" class="mark-notice" hidden>
+            <div>
+              <p>Goed antwoord!</p>
+              <strong>Kies één <span id="markColorName">gekleurd</span> vakje</strong>
+            </div>
+            <div class="compact-timer"><span id="markTimer">30</span><small>sec.</small></div>
+          </div>
+          <div class="bingo-card-wrap">
+            <div id="bingoCard" class="bingo-card" aria-label="Jouw bingokaart"></div>
+          </div>
+          <button id="bingoButton" class="bingo-button">BINGO!</button>
+          <p id="cardMessage" class="message" aria-live="polite"></p>
+          <div class="legend">
+            <span><i class="green"></i>Groen</span><span><i class="pink"></i>Roze</span><span><i class="yellow"></i>Geel</span><span><i class="purple"></i>Paars</span><span><i class="blue"></i>Blauw</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="hostView" class="view host-view" hidden>
+      <div id="hostLogin" class="panel host-login">
+        <p class="kicker">Alleen voor de spelleider</p>
+        <h2>Quizmaster inloggen</h2>
+        <label for="hostPin">Geheime quizmastercode</label>
+        <input id="hostPin" type="password" autocomplete="current-password">
+        <button id="hostLoginButton" class="primary-button">Open bediening</button>
+        <p id="hostLoginMessage" class="message"></p>
+      </div>
+
+      <div id="hostDashboard" class="host-dashboard" hidden>
+        <section class="host-main panel">
+          <div class="section-heading">
+            <div><p class="kicker">Ronde voorbereiden</p><h2>Muziek & antwoord</h2></div>
+            <span id="hostPhaseBadge" class="phase-badge">Wachten</span>
+          </div>
+
+          <details class="spotify-box" open>
+            <summary><span class="spotify-dot">●</span> Spotify-nummer ophalen</summary>
+            <p>Alleen de quizmaster koppelt Spotify. Vul één keer de Client ID van de Spotify-app in.</p>
+            <div class="inline-fields">
+              <label>Spotify Client ID<input id="spotifyClientId" autocomplete="off" placeholder="Client ID"></label>
+              <button id="spotifyConnect" class="spotify-button">Verbind Spotify</button>
+              <button id="spotifyNowPlaying" class="secondary-button">Haal huidig nummer op</button>
+            </div>
+            <p id="spotifyMessage" class="message"></p>
+          </details>
+
+          <div class="track-grid">
+            <label>Artiest<input id="trackArtist" placeholder="Artiest of groep"></label>
+            <label>Titel<input id="trackTitle" placeholder="Titel van het nummer"></label>
+            <label>Jaar<input id="trackYear" inputmode="numeric" type="number" min="1900" max="2100" placeholder="2000"></label>
+            <label>Uitvoering<select id="performerType"><option value="solo">Soloartiest</option><option value="group">Groep</option></select></label>
+          </div>
+          <button id="demoTrack" class="text-button">Vul een testnummer in</button>
+          <label class="confirm-row"><input id="trackConfirmed" type="checkbox"> Ik heb artiest, titel, jaar en uitvoering gecontroleerd</label>
+
+          <h3>1. Kies de kleur</h3>
+          <div id="hostColorButtons" class="host-color-buttons">
+            <button data-color="green" class="green">Groen</button>
+            <button data-color="pink" class="pink">Roze</button>
+            <button data-color="yellow" class="yellow">Geel</button>
+            <button data-color="purple" class="purple">Paars</button>
+            <button data-color="blue" class="blue">Blauw</button>
+          </div>
+
+          <h3>2. Kies het niveau</h3>
+          <div class="level-buttons">
+            <button data-level="beginner" class="selected">Beginner</button>
+            <button data-level="expert">Expert</button>
+          </div>
+
+          <div class="question-preview"><span>Vraag voor deelnemers</span><strong id="hostQuestionPreview">Kies eerst een kleur</strong></div>
+          <button id="startRound" class="start-button">Start ronde · 30 seconden</button>
+          <p id="hostMessage" class="message"></p>
+        </section>
+
+        <aside class="host-side">
+          <section class="panel stat-panel">
+            <p class="kicker">Live overzicht</p>
+            <div class="stats-grid">
+              <div><strong id="hostPlayers">0</strong><span>spelers</span></div>
+              <div><strong id="hostAnswered">0</strong><span>antwoorden</span></div>
+              <div><strong id="hostCorrect">0</strong><span>goed</span></div>
+              <div><strong id="hostWrong">0</strong><span>fout</span></div>
+            </div>
+          </section>
+          <section class="panel controls-panel">
+            <h3>Spelbediening</h3>
+            <button id="nextPhase" class="secondary-button full">Ga naar volgende fase</button>
+            <button id="openPresentation" class="secondary-button full">Open presentatiescherm</button>
+            <button id="resetGame" class="danger-button full">Hele spel wissen</button>
+            <p class="helper">De rondes verlopen vanzelf. Gebruik “volgende fase” alleen als je sneller wilt doorgaan.</p>
+          </section>
+          <section class="panel winners-panel">
+            <h3>Bingomeldingen</h3>
+            <div id="hostWinners" class="winner-list"><p>Nog geen bingo gemeld.</p></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screenView" class="view presentation-view" hidden>
+      <div id="presentationStage" class="presentation-stage phase-idle">
+        <div class="presentation-brand"><img src="/logo.svg" alt=""><span>Nieuwjaars Hister Bingo</span></div>
+        <div id="screenIdle" class="screen-scene">
+          <p class="screen-kicker">S.V. Olyphia</p>
+          <h2>Klaar voor de volgende hit?</h2>
+          <p><strong id="screenPlayers">0</strong> spelers zijn aangemeld</p>
+          <div class="equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div id="screenAnswer" class="screen-scene" hidden>
+          <span id="screenColorPill" class="color-pill">Categorie</span>
+          <p class="screen-kicker">Ronde <span id="screenRoundNumber">1</span></p>
+          <h2 id="screenQuestion">Geef je antwoord</h2>
+          <div class="screen-timer" id="screenAnswerTimer">30</div>
+          <p><strong id="screenAnswered">0</strong> van <strong id="screenTotal">0</strong> antwoorden binnen</p>
+        </div>
+        <div id="screenResult" class="screen-scene" hidden>
+          <p class="screen-kicker">Het juiste antwoord</p>
+          <div class="answer-reveal"><span id="screenArtist">Artiest</span><strong id="screenTitle">Titel</strong><em id="screenCorrectAnswer">2000</em></div>
+          <div class="result-stats">
+            <div class="good"><strong id="screenCorrect">0</strong><span>goed</span></div>
+            <div class="bad"><strong id="screenWrong">0</strong><span>fout</span></div>
+            <div class="missing"><strong id="screenMissing">0</strong><span>niet geantwoord</span></div>
+          </div>
+          <div id="wrongAnswersPanel" class="wrong-answers"></div>
+        </div>
+        <div id="screenMark" class="screen-scene" hidden>
+          <p class="screen-kicker">Voor de goede antwoorden</p>
+          <h2>Kies uw vakje!</h2>
+          <p id="screenMarkInstruction">Kruis één vakje van de juiste kleur aan.</p>
+          <div class="screen-timer" id="screenMarkTimer">30</div>
+          <p>Niet gebruikt? Dan vervalt de kans.</p>
+        </div>
+        <div id="winnerOverlay" class="winner-overlay" hidden><span>BINGO!</span><strong id="winnerName">Winnaar</strong><p>Voor de eeuwige roem</p></div>
+        <footer>Voor de eeuwige roem · S.V. Olyphia</footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
